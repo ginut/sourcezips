@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dsgvjiv3pvrv1"]
+
+[ext_resource type="Texture2D" uid="uid://8i1jrh6am1e1" path="res://Room_Builder_free_16x16f1.png" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bn5l0btgtlao5" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cw86spmuu43so" path="res://Room_Builder_free_16x16w1.png" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(47, 33.80845)
+
+[node name="Main" type="Node2D"]
+
+[node name="RoomBuilderFree16x16f1" type="Sprite2D" parent="."]
+position = Vector2(602, 299)
+scale = Vector2(6.3522735, 10.103448)
+texture = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." instance=ExtResource("2_h2yge")]
+position = Vector2(588, 301)
+
+[node name="RoomBuilderFree16x16w1" type="Sprite2D" parent="."]
+position = Vector2(453, 303.00003)
+scale = Vector2(1, 10.441177)
+texture = ExtResource("3_h2yge")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RoomBuilderFree16x16w1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomBuilderFree16x16w1/StaticBody2D"]
+position = Vector2(-1.5, 0.14365959)
+shape = SubResource("RectangleShape2D_1bvp3")
